@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2ede4" />
+    <meta
+      name="description"
+      content="Такт — спокойный помодоро-таймер с задачами, гибкими настройками и статистикой."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Такт — таймер</title>
+    <script>
+      // Тема применяется до первого кадра, чтобы не было светлой вспышки в тёмной теме.
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('takt:state:v1')
+          var preference = 'system'
+          if (raw) {
+            var saved = JSON.parse(raw)
+            if (saved && saved.settings && typeof saved.settings.theme === 'string') {
+              preference = saved.settings.theme
+            }
+          }
+          var dark =
+            preference === 'dark' ||
+            (preference !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var theme = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#1c1a18' : '#f2ede4')
+        } catch (_) {
+          /* Повреждённое хранилище не должно мешать открытию приложения. */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
